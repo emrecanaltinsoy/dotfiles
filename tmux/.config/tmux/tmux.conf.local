@@ -178,3 +178,16 @@ set -g @plugin "janoamaral/tokyo-night-tmux"
 set -g @tokyo-night-tmux_theme night
 set -g @tokyo-night-tmux_transparent 1
 
+set -g @tokyo-night-tmux_show_git 1             # local git status
+set -g @tokyo-night-tmux_show_battery_widget 1  # battery level
+set -g @tokyo-night-tmux_show_path 1            # current path
+set -g @tokyo-night-tmux_path_format relative   # 'relative' or 'full'
+set -g @tokyo-night-tmux_show_hostname 0        # machine hostname
+set -g @tokyo-night-tmux_show_datetime 1        # 1 = enabled (default) | 0 = disabled
+set -g @tokyo-night-tmux_date_format YMD        # see options below
+set -g @tokyo-night-tmux_time_format 24H        # see options below
+
+# Optional: reorder the right status bar (default order shown)
+# Adding placeholder otherwise most left and right options are not shown
+set -g @tokyo-night-tmux_show_right_widgets "placeholder, battery, path, git, datetime, placeholder"
+
