@@ -1,0 +1,19 @@
+# txs configuration (migrated from projects.conf and config)
+
+[settings]
+auto_add_clone = true
+tui_theme = "tokyo-night"
+fzf_height = "100%"
+# tui_trees_expanded = true
+# worktree_session_truncate = true
+# worktree_session_max_len = 24
+
+[defaults]
+on_create = "tmux-dev-template.sh"
+
+[projects.dotfiles]
+path = "~/dotfiles"
+
+[projects.Projects]
+path = "~/Projects"
+max_depth = 3
