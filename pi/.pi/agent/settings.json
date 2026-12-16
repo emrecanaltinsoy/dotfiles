@@ -17,7 +17,8 @@
     "npm:pi-cursor-sdk",
     "npm:extract-session-extension",
     "npm:pi-llama-cpp",
-    "npm:pi-btw"
+    "npm:pi-btw",
+    "npm:@season179/pi-skills-status"
   ],
   "showHardwareCursor": false,
   "theme": "dark",
