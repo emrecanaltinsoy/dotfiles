@@ -18,6 +18,12 @@ export LANG=C.UTF-8
 # 2. Language & Tool Version Managers
 ############################################################
 export NVM_DIR="$HOME/.nvm"
+# Put the default nvm Node on PATH without sourcing nvm (keeps startup fast).
+# Needed because pi's shebang is `#!/usr/bin/env node`, which can't see the
+# lazy node() wrapper below.
+_nvm_default_bin=("$NVM_DIR"/versions/node/*/bin(N-/n))
+[ -n "${_nvm_default_bin[-1]}" ] && export PATH="${_nvm_default_bin[-1]}:$PATH"
+unset _nvm_default_bin
 _nvm_load() {
   unset -f nvm node npm npx _nvm_load
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
