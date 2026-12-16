@@ -120,7 +120,6 @@ dotfiles/
 ├── fastfetch/          # Fastfetch config
 ├── herdr/              # Herdr config
 ├── nvim/               # Neovim configuration
-├── neofetch/           # Neofetch config
 ├── opencode/           # OpenCode configuration
 ├── pi/                 # Pi agent configuration
 ├── starship/           # Starship prompt config

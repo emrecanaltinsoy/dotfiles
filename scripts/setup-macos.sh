@@ -10,7 +10,7 @@
 #   aws_cli, lazygit, neovim, pi, herdr, sops, starship,
 #   terraform, tmux, oh_my_tmux, tmuxifier, txs, just,
 #   eza, git_delta, rm_improved, topgrade, xcp, yazi,
-#   procs, tokei, xh, zoxide, bat, fd, ripgrep
+#   procs, tokei, xh, zoxide, bat, fd, ripgrep, fastfetch
 
 set -euo pipefail
 
@@ -94,7 +94,7 @@ else
     info "rustup already installed"
   else
     info "Installing rustup..."
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+    (set -o pipefail; curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y)
     source "$HOME/.cargo/env"
     export PATH="$HOME/.cargo/bin:$PATH"
   fi
@@ -108,7 +108,7 @@ else
     info "nvm already installed"
   else
     info "Installing nvm..."
-    curl -o- "https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_VERSION}/install.sh" | bash
+    (set -o pipefail; curl -o- "https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_VERSION}/install.sh" | bash)
   fi
   export NVM_DIR="$HOME/.nvm"
   # shellcheck source=/dev/null
@@ -179,6 +179,7 @@ if skip bat; then warn "bat"; else brew_install bat; fi
 if skip fd; then warn "fd"; else brew_install fd; fi
 if skip ripgrep; then warn "ripgrep"; else brew_install ripgrep rg; fi
 if skip fzf; then warn "fzf"; else brew_install fzf; fi
+if skip fastfetch; then warn "fastfetch"; else brew_install fastfetch; fi
 
 # ── universal installers ─────────────────────────────────────────────────────
 if skip starship; then
@@ -189,7 +190,7 @@ else
   else
     info "Installing starship..."
     mkdir -p "$HOME/.bin"
-    curl -sS https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.bin"
+    (set -o pipefail; curl -sS https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.bin")
   fi
 fi
 
@@ -200,7 +201,7 @@ else
     info "pi already installed"
   else
     info "Installing pi..."
-    curl -fsSL https://pi.dev/install.sh | sh
+    (set -o pipefail; curl -fsSL https://pi.dev/install.sh | sh)
   fi
   export NVM_DIR="$HOME/.nvm"
   [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
@@ -233,7 +234,7 @@ else
     info "herdr already installed"
   else
     info "Installing herdr..."
-    curl -fsSL https://herdr.dev/install.sh | sh
+    (set -o pipefail; curl -fsSL https://herdr.dev/install.sh | sh)
   fi
 fi
 
@@ -255,7 +256,7 @@ else
     info "txs already installed"
   else
     info "Installing txs..."
-    curl -fsSL https://raw.githubusercontent.com/emrecanaltinsoy/txs/main/install.sh | bash
+    (set -o pipefail; curl -fsSL https://raw.githubusercontent.com/emrecanaltinsoy/txs/main/install.sh | bash)
   fi
 fi
 
@@ -293,7 +294,6 @@ else
   # Repo root is one level up from this script (scripts/setup-macos.sh)
   DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && cd .. && pwd)"
 
-  # fastfetch skipped — config has hardcoded Ubuntu logo
   STOW_DIRS=(
     bash git lazygit nvim pi
     starship tmux topgrade txs herdr

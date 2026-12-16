@@ -3,5 +3,4 @@ package.json
 package-lock.json
 bun.lock
 plugin/**
-!plugin/graphify.js
 

@@ -27,7 +27,7 @@ Tasks
 Symlinks the following dotfile directories to the home directory:
 
 - wezterm, bash, git, lazygit, fastfetch, nvim, opencode, pi, starship
-- tmux, topgrade, zellij, zsh, herdr, yazi, txs, neofetch
+- tmux, topgrade, zellij, zsh, herdr, yazi, txs
 
 Before linking, `files/stow_with_backup.sh` dry-runs each package with
 `stow -n` to find files in `$HOME` that would block the symlink. Those files

@@ -92,7 +92,7 @@
       register: nvm_check
 
     - name: Install nvm
-      ansible.builtin.shell: curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v{{ nvm_version }}/install.sh | bash
+      ansible.builtin.shell: set -o pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v{{ nvm_version }}/install.sh | bash
       args:
         executable: /bin/bash
       when: not nvm_check.stat.exists
@@ -142,7 +142,7 @@
       changed_when: false
 
     - name: Install opencode
-      ansible.builtin.shell: curl -fsSL https://opencode.ai/install | bash
+      ansible.builtin.shell: set -o pipefail; curl -fsSL https://opencode.ai/install | bash
       args:
         executable: /bin/bash
       when: opencode_check.rc != 0
@@ -168,7 +168,7 @@
       changed_when: false
 
     - name: Install pi
-      ansible.builtin.shell: curl -fsSL https://pi.dev/install.sh | sh
+      ansible.builtin.shell: set -o pipefail; curl -fsSL https://pi.dev/install.sh | sh
       args:
         executable: /bin/bash
       when: pi_check.rc != 0
@@ -227,7 +227,7 @@
       changed_when: false
 
     - name: Install herdr
-      ansible.builtin.shell: curl -fsSL https://herdr.dev/install.sh | sh
+      ansible.builtin.shell: set -o pipefail; curl -fsSL https://herdr.dev/install.sh | sh
       args:
         executable: /bin/bash
       when: herdr_check.rc != 0
@@ -307,6 +307,7 @@
     - name: Install starship
       ansible.builtin.shell: |
         mkdir -p "$HOME/.bin"
+        set -o pipefail
         curl -sS https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.bin"
       args:
         executable: /bin/bash
@@ -392,7 +393,7 @@
       changed_when: false
 
     - name: Install txs
-      ansible.builtin.shell: curl -fsSL https://raw.githubusercontent.com/emrecanaltinsoy/txs/main/install.sh | bash
+      ansible.builtin.shell: set -o pipefail; curl -fsSL https://raw.githubusercontent.com/emrecanaltinsoy/txs/main/install.sh | bash
       args:
         executable: /bin/bash
       when: txs_check.rc != 0

@@ -18,7 +18,7 @@
   changed_when: false
 
 - name: Install rustup
-  ansible.builtin.shell: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+  ansible.builtin.shell: set -o pipefail; curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
   args:
     executable: /bin/bash
   when: rustup_check.rc != 0
@@ -53,7 +53,7 @@
   changed_when: false
 
 - name: Install uv
-  ansible.builtin.shell: curl -LsSf https://astral.sh/uv/install.sh | sh
+  ansible.builtin.shell: set -o pipefail; curl -LsSf https://astral.sh/uv/install.sh | sh
   args:
     executable: /bin/bash
   when: uv_check.rc != 0

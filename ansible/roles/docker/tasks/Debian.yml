@@ -4,6 +4,7 @@
 - name: Download and install Docker
   become: true
   ansible.builtin.shell: |
+    set -o pipefail
     curl -fsSL https://get.docker.com -o - | bash
   args:
     executable: /bin/bash

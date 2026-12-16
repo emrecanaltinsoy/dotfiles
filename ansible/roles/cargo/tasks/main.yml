@@ -69,11 +69,10 @@
           when: missing_cargo_packages | length > 0
           register: cargo_install_result
           ignore_errors: true
-          no_log: true
 
         - name: Report cargo installation results
           ansible.builtin.debug:
-            msg: "{{ item.item }}: {{ 'installed' if item.rc == 0 else 'failed' }}"
+            msg: "{{ item.item }}: {{ 'installed' if item.rc == 0 else 'failed - ' ~ (item.stderr_lines | default([]) | last | default('unknown error')) }}"
           loop: "{{ cargo_install_result.results | default([]) }}"
           loop_control:
             label: "{{ item.item }}"

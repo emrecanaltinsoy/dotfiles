@@ -4,10 +4,10 @@
 export GPG_TTY=$(tty)
 export ZSH="$HOME/.oh-my-zsh"
 
-export PATH=$HOME/.bin:$HOME/go/bin:/usr/local/go/bin::$PATH
+export PATH=$HOME/.bin:$HOME/go/bin:/usr/local/go/bin:$PATH
 export PATH=$PATH:/sbin:$HOME/.config/bin:$HOME/.amplify/bin:/opt/nvim-linux64/bin:$HOME/nvim-linux64/bin:$HOME/nvim-linux-x86_64/bin:$HOME/.local/bin:$HOME/.pulumi/bin
 export PATH="${XDG_CONFIG_HOME:-$HOME/.config}/varlock/bin:$PATH"
-export PATH=/home/emrecan/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 export LD_LIBRARY_PATH=/usr/lib/cuda/lib64:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/usr/lib/cuda/include:$LD_LIBRARY_PATH
 export EDITOR=nvim
@@ -33,14 +33,11 @@ export GEM_HOME="$HOME/gems"
 export PATH="$HOME/gems/bin:$PATH"
 
 # --- PNPM ---
-export PNPM_HOME="/home/emrecan/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
 *":$PNPM_HOME:"*) ;;
 *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
-
-# --- Rust/Cargo ---
-source "$HOME/.cargo/env"
 
 # # --- Homebrew (optional, left commented as before) ---
 # eval "$([ -x /home/linuxbrew/.linuxbrew/bin/brew ] && /home/linuxbrew/.linuxbrew/bin/brew shellenv)"
@@ -139,10 +136,6 @@ fi
 ############################################################
 # 8. Visuals (Welcome Banner)
 ############################################################
-if [ -x "$(command -v neofetch)" ]; then
-  neofetch
-fi
-
 if [ -x "$(command -v fastfetch)" ]; then
   fastfetch
 fi
