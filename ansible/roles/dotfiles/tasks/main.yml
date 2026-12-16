@@ -19,6 +19,10 @@
           - topgrade
           - zellij
           - zsh
+          - herdr
+          - yazi
+          - txs
+          - neofetch
         dotfiles_repo_url: "https://github.com/emrecanaltinsoy/dotfiles.git"
         dotfiles_repo_dest: "{{ ansible_facts['user_dir'] }}/dotfiles"
 
@@ -79,50 +83,21 @@
         - stow_check.rc != 0
         - ansible_facts['os_family'] == "RedHat"
 
-    - name: Check stow status for dotfile directories
-      ansible.builtin.shell: |
-        cd "{{ dotfiles_repo }}"
-        stow --no --verbose {{ item }} -t "$HOME" 2>&1 || true
-      args:
-        executable: /bin/bash
-      loop: "{{ dotfile_dirs }}"
-      loop_control:
-        label: "{{ item }}"
-      register: stow_check_result
-      changed_when: false
+    - name: Set backup directory for conflicting files
+      ansible.builtin.set_fact:
+        dotfiles_backup_dir: "{{ ansible_facts['user_dir'] }}/.dotfiles-backup/{{ lookup('pipe', 'date +%Y%m%d-%H%M%S') }}"
 
-    - name: Stow dotfile directories (adopt existing files)
-      ansible.builtin.shell: |
-        cd "{{ dotfiles_repo }}"
-        stow --adopt --override ".*" {{ item.item }} -t "$HOME" 2>&1
-      args:
+    - name: Back up conflicting files and stow dotfile directories
+      ansible.builtin.script:
+        cmd: "stow_with_backup.sh {{ dotfiles_repo }} {{ dotfiles_backup_dir }} {{ ansible_facts['user_dir'] }} {{ dotfile_dirs | join(' ') }}"
         executable: /bin/bash
-      loop: "{{ stow_check_result.results | default([]) }}"
-      loop_control:
-        label: "{{ item.item | default('skipped') }}"
       register: stow_result
-      changed_when: "'LINK:' in item.stdout or 'UNLINK:' in item.stdout"
-      failed_when: false
-      when:
-        - stow_check_result.results is defined
-        - "'LINK:' in item.stdout or 'UNLINK:' in item.stdout or 'cannot stow' in item.stdout"
+      changed_when: "'LINK:' in stow_result.stdout or 'CONFLICT:' in stow_result.stdout"
 
-    - name: Restore adopted files to repo version
-      ansible.builtin.shell: |
-        cd "{{ dotfiles_repo }}"
-        git checkout -- .
-      args:
-        executable: /bin/bash
-      changed_when: false
-      when: stow_check_result.results is defined
+    - name: Collect conflicting files that were backed up
+      ansible.builtin.set_fact:
+        dotfiles_conflicts: "{{ stow_result.stdout_lines | select('match', '^CONFLICT: ') | map('regex_replace', '^CONFLICT: ', '') | list }}"
 
-    - name: Report stow results
+    - name: Report conflicting files that were backed up
       ansible.builtin.debug:
-        msg: "Stowed {{ item.item.item }} - {{ 'success' if item.rc | default(0) == 0 else 'skipped' }}"
-        verbosity: 1
-      loop: "{{ stow_result.results | default([]) }}"
-      loop_control:
-        label: "{{ item.item.item | default('skipped') }}"
-      when:
-        - stow_result.results is defined
-        - item.rc is defined
+        msg: "{{ ['Backed up ' ~ dotfiles_conflicts | length ~ ' conflicting file(s) to ' ~ dotfiles_backup_dir ~ ':'] + (dotfiles_conflicts | map('regex_replace', '^', '  - ') | list) if dotfiles_conflicts | length > 0 else ['No conflicting files, nothing backed up.'] }}"

@@ -117,13 +117,17 @@ dotfiles/
 ├── bash/               # Bash shell configuration
 ├── git/                # Git configuration
 ├── lazygit/            # Lazygit configuration
-├── fastfetch/           # Fastfetch config
+├── fastfetch/          # Fastfetch config
+├── herdr/              # Herdr config
 ├── nvim/               # Neovim configuration
+├── neofetch/           # Neofetch config
 ├── opencode/           # OpenCode configuration
-├── package-selector/   # Interactive package installer
+├── pi/                 # Pi agent configuration
 ├── starship/           # Starship prompt config
 ├── tmux/               # Tmux configuration
 ├── topgrade/           # Topgrade config
+├── txs/                # txs config
+├── yazi/               # Yazi config
 ├── zellij/             # Zellij config
 └── zsh/                # Zsh shell configuration
 ```
@@ -183,17 +187,6 @@ ansible-playbook setup.yml -i hosts -l redhat --ask-become-pass
 ## WSL Setup
 
 For Windows Subsystem for Linux setup instructions, see [ansible/README.md](ansible/README.md#wsl-setup-windows).
-
-## Package Selector Tool
-
-An interactive TUI tool for selecting and installing CLI tools:
-
-```bash
-cd package-selector
-uv run python main.py
-```
-
-See [package-selector/README.md](package-selector/README.md) for details.
 
 ## License
 

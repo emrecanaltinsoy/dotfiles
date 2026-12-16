@@ -16,7 +16,8 @@
     "npm:pi-subagents",
     "npm:pi-cursor-sdk",
     "npm:extract-session-extension",
-    "npm:pi-llama-cpp"
+    "npm:pi-llama-cpp",
+    "npm:pi-btw"
   ],
   "showHardwareCursor": false,
   "theme": "dark",
