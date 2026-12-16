@@ -23,6 +23,10 @@
 - **If code changes, update the existing documentation that describes it.** When behavior, usage, config, commands, or APIs change, update the affected README/docs in the same change so they stay accurate.
 - **Do not add new documentation files** unless the user explicitly asks for one.
 
+## Skills
+
+- **Use matching skills.** When a task matches a skill's description (see the available skills list), read that skill's `SKILL.md` and follow it before doing the work yourself. If several skills match, use the most specific one.
+
 ## Safety & Working Style
 
 - **Confirm before risky actions.** Ask first before `git push`, `git reset --hard`, force operations, `rm`/bulk deletes, package installs, or anything touching `~/.ssh`, `.env` files, or credentials.
