@@ -237,15 +237,15 @@ The `hosts` file defines which machines Ansible will target. The playbooks targe
 [local]
 localhost ansible_host=127.0.0.1 ansible_connection=local
 
-[redhat]
-fedora-wsl ansible_host=192.168.1.100 ansible_user=ubuntu
+[remote]
+myserver ansible_host=192.168.1.100 ansible_user=ubuntu
 
-[redhat:vars]
+[remote:vars]
 ansible_ssh_private_key_file=~/.ssh/id_ed25519
 
 [workstations:children]
 local
-redhat
+remote
 ```
 
 ### Common Inventory Variables
@@ -307,13 +307,13 @@ uv run ansible-playbook setup.yml -i hosts --ask-become-pass
 Run on a specific group:
 
 ```Shell
-uv run ansible-playbook setup.yml -i hosts -l redhat --ask-become-pass
+uv run ansible-playbook setup.yml -i hosts -l remote --ask-become-pass
 ```
 
 Run on a single host:
 
 ```Shell
-uv run ansible-playbook setup.yml -i hosts -l fedora-wsl --ask-become-pass
+uv run ansible-playbook setup.yml -i hosts -l myserver --ask-become-pass
 ```
 
 Or, if using system Ansible, omit the `uv run` prefix from the commands above.

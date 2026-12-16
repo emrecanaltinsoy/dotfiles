@@ -22,6 +22,7 @@
           - herdr
           - yazi
           - txs
+          - neofetch
         dotfiles_repo_url: "https://github.com/emrecanaltinsoy/dotfiles.git"
         dotfiles_repo_dest: "{{ ansible_facts['user_dir'] }}/dotfiles"
 

@@ -136,8 +136,12 @@ fi
 ############################################################
 # 8. Visuals (Welcome Banner)
 ############################################################
+# fastfetch is preferred; neofetch is the fallback for distros
+# where fastfetch is not packaged (e.g. Ubuntu 24.04).
 if [ -x "$(command -v fastfetch)" ]; then
   fastfetch
+elif [ -x "$(command -v neofetch)" ]; then
+  neofetch
 fi
 
 

@@ -1,7 +1,6 @@
 /*
 !.gitignore
 !.zshrc
-!install_packages.sh
 !starship_comp.zsh
 !shared-aliases
 !chpwd_hooks.zsh

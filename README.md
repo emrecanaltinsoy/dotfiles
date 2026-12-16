@@ -70,7 +70,7 @@ sudo dnf install -y git python3 python3-pip ansible
 cd ${HOME} && git clone https://github.com/emrecanaltinsoy/dotfiles && cd dotfiles/ansible/
 cp env.yml.example env.yml
 nano env.yml  # Edit with your email and name
-ansible-playbook setup.yml -i hosts --ask-become-pass
+ansible-playbook setup.yml -i hosts -l local --ask-become-pass
 ```
 
 ### Environment Configuration
@@ -118,6 +118,7 @@ dotfiles/
 ├── git/                # Git configuration
 ├── lazygit/            # Lazygit configuration
 ├── fastfetch/          # Fastfetch config
+├── neofetch/           # Neofetch config (fallback)
 ├── herdr/              # Herdr config
 ├── nvim/               # Neovim configuration
 ├── opencode/           # OpenCode configuration
@@ -158,15 +159,15 @@ Deploy to remote servers by configuring the inventory file:
 [local]
 localhost ansible_host=127.0.0.1 ansible_connection=local
 
-[redhat]
-fedora-wsl ansible_host=192.168.1.100 ansible_user=ubuntu
+[remote]
+myserver ansible_host=192.168.1.100 ansible_user=ubuntu
 
-[redhat:vars]
+[remote:vars]
 ansible_ssh_private_key_file=~/.ssh/id_ed25519
 
 [workstations:children]
 local
-redhat
+remote
 ```
 
 ```bash
@@ -180,7 +181,7 @@ ansible-playbook bootstrap.yml -i hosts --ask-become-pass
 ansible-playbook setup.yml -i hosts --ask-become-pass
 
 # Deploy to specific group
-ansible-playbook setup.yml -i hosts -l redhat --ask-become-pass
+ansible-playbook setup.yml -i hosts -l remote --ask-become-pass
 ```
 
 ## WSL Setup
