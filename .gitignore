@@ -8,3 +8,5 @@ graphify-out/**
 
 
 ./.pi
+
+tmux/.config/tmux/plugins/

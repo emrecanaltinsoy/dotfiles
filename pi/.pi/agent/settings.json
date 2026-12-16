@@ -1,10 +1,10 @@
 {
-  "defaultModel": "qwen3-coder:30b",
-  "defaultProvider": "ollama",
+  "defaultModel": "claude-haiku-5.5",
+  "defaultProvider": "github-copilot",
   "defaultThinkingLevel": "medium",
   "editorPaddingX": 0,
   "hideThinkingBlock": false,
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.10.0",
   "packages": [
     "npm:pi-provider-litellm",
     "npm:pi-powerline-footer",
@@ -33,5 +33,12 @@
         "overrides": {}
       }
     ]
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.62"
   }
 }
